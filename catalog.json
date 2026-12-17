@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {"name": "Skills", "services": [
+      {"id": "strategy", "label": "Communication strategy", "airtable": "Communication strategy"},
+      {"id": "accent", "label": "Accent and enunciation", "airtable": "Accent and enunciation", "langField": "Accent languages"},
+      {"id": "acting", "label": "Acting and posture", "airtable": "Acting and posture"},
+      {"id": "voice", "label": "Voice coaching", "airtable": "Voice coaching"},
+      {"id": "canvass", "label": "Canvassing", "airtable": "Canvassing", "subField": "Canvassing types", "subs": ["Street", "Phone", "Relatives"]},
+      {"id": "negot", "label": "Negotiation", "airtable": "Negotiation"}
+    ]},
+    {"name": "Public speaking", "services": [
+      {"id": "mtw", "label": "Media training: written interview", "airtable": "Media training: written interview"},
+      {"id": "mtp", "label": "Media training: podcast", "airtable": "Media training: podcast"},
+      {"id": "mtc", "label": "Media training: camera", "airtable": "Media training: camera", "subField": "Camera formats", "subs": ["Debate", "Interview", "1:1", "Group"]},
+      {"id": "mp", "label": "Talking to your MP", "airtable": "Talking to your MP"},
+      {"id": "pm", "label": "Talking to a policymaker", "airtable": "Talking to a policymaker"},
+      {"id": "om", "label": "Official meeting", "airtable": "Official meeting"},
+      {"id": "ol", "label": "Official lunch", "airtable": "Official lunch"},
+      {"id": "key", "label": "Keynotes and speeches", "airtable": "Keynotes and speeches"},
+      {"id": "pres", "label": "Presentations", "airtable": "Presentations"},
+      {"id": "rap", "label": "Rapporteur", "airtable": "Rapporteur"}
+    ]},
+    {"name": "Disagreements", "services": [
+      {"id": "medself", "label": "Mediating myself", "airtable": "Coaching people to mediate themselves", "subField": "Mediation scope, coaching", "subs": ["Within my own org", "Allies or splinter groups", "External groups"]},
+      {"id": "mediator", "label": "I need a mediator", "short": "Mediator", "airtable": "Acting as mediator", "subField": "Mediation scope, as mediator", "subs": ["Within my own org", "Allies or splinter groups", "External groups"]}
+    ]}
+  ],
+  "pricing": {"Paid": "paid", "Pay what you can": "sliding", "Free": "free", "Price on request": "ask"},
+  "pricingLabels": {"paid": "Paid", "sliding": "Pay what you can", "free": "Free", "ask": "Price on request"},
+  "orgTypes": {"AI safety org": "safety", "AI policy org": "policy", "AI advocacy org": "advocacy"},
+  "orgLabels": {"safety": "AI safety", "policy": "AI policy", "advocacy": "AI advocacy"},
+  "exclude": {"No restriction": "none", "Employed by a frontier AI company": "lab", "Working on capabilities": "cap", "Non-safety role at an AI company": "nonsafety"},
+  "core": [
+    "Will not teach manipulative techniques, i.e. ones that threaten the autonomy of their target",
+    "Will not shape or introduce key messages beyond your own stated beliefs and values",
+    "Will not contribute to suppressing national or regional accents in your native language"
+  ],
+  "commitments": [
+    {"id": "acc", "airtable": "Accuracy over persuasion", "short": "Accuracy over persuasion", "text": "Forming accurate beliefs takes precedence over convincing the other party"},
+    {"id": "emp", "airtable": "Empathy first", "short": "Empathy first", "text": "Commonsense empathy takes precedence over getting a point across"},
+    {"id": "conf", "airtable": "Confidential", "short": "Confidential", "text": "Everything shared in sessions is strictly confidential"},
+    {"id": "evid", "airtable": "Evidence-based", "short": "Evidence-based", "text": "Strongly favours evidence-based approaches"}
+  ],
+  "defaultLists": {
+    "programs": ["BlueDot AI Safety Fundamentals", "BlueDot AI Governance", "ML4Good", "ARENA"],
+    "readings": ["Human Compatible", "The Alignment Problem", "Superintelligence", "The Precipice"],
+    "pledges": ["GWWC", "Better Career", "Other"],
+    "languages": ["English", "French", "German", "Spanish", "Italian", "Polish"]
+  },
+  "listFields": {
+    "programs": "Programs required",
+    "readings": "Readings required",
+    "pledges": "Pledges accepted",
+    "languages": "Coaching languages"
+  }
+}

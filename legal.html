@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mentions légales · {{siteName}}</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160d0b);--ink:light-dark(#1d1716,#f6eeea);--red:light-dark(#d93a24,#b8301d);--mut:light-dark(#6b5c58,#bba9a4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--red);color:#fff;padding:24px max(5vw,16px)}
+header a{color:#fff;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 8px}
+h2{font-size:22px;margin:32px 0 8px}
+p{margin:0 0 6px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><a href="./">← {{siteName}}</a></header>
+<main>
+<h1>Mentions légales</h1>
+
+<h2>Éditeur du site</h2>
+<p>{{operator.fullName}}, {{operator.legalForm}}</p>
+<p>SIRET : {{operator.siret}}</p>
+<p>Adresse : {{operator.address}}</p>
+<p>Contact : <a href="mailto:{{operator.email}}">{{operator.email}}</a></p>
+<p>Directrice de la publication : {{operator.fullName}}</p>
+
+<h2>Hébergeur</h2>
+<p>{{host.name}}</p>
+<p>{{host.address}}</p>
+<p><a href="{{host.website}}">{{host.website}}</a></p>
+
+<h2>Données personnelles</h2>
+<p>Voir la <a href="privacy.html">politique de confidentialité</a> (en anglais).</p>
+</main>
+</body>
+</html>

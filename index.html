@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{siteName}}</title>
+<meta name="description" content="Find a coach for public speaking, media, negotiation and mediation, for people working on AI governance and policy.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160d0b);--ink:light-dark(#1d1716,#f6eeea);--red:light-dark(#d93a24,#b8301d);--soft:light-dark(#fbeae5,#24130f);--sun:#ffcc29;--line:light-dark(#ecd8d2,#3c2722);--mut:light-dark(#6b5c58,#bba9a4);--card:light-dark(#fff,#1d110e);--err:light-dark(#a3160a,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--red);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+header h1{font-size:clamp(32px,5vw,52px)}
+header p{margin:10px 0 0;max-width:62ch;font-size:17px}
+header svg{width:clamp(90px,14vw,160px);height:auto;display:block}
+.hnav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-weight:600}
+.hnav a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+.sample{background:var(--sun);color:#1d1716;padding:10px max(5vw,16px);font-weight:600}
+@media(max-width:560px){header svg{display:none}header .wrap{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;grid-template-areas:"needs res" "qs res"}
+#needs{grid-area:needs}#qs{grid-area:qs}#results{grid-area:res}
+@media(max-width:860px){.two{grid-template-columns:1fr;grid-template-areas:"needs" "res" "qs"}}
+.panel{background:var(--soft);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:800;font-size:17px;padding:0;margin-bottom:6px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:4px 13px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:15px}
+.chip input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.det{margin:4px 0 12px;padding:10px 12px;border-radius:10px;background:var(--card)}
+.det b{font-size:14px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.f>span{font-weight:600;font-size:15px}
+select,input[type=number],input[type=text],input[type=email],textarea{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.btn{border:0;background:var(--ink);color:var(--bg);font-weight:700;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q>span{font-weight:600;display:block;margin-bottom:6px}
+.q small{font-weight:400;color:var(--mut)}
+.q.flash{animation:fl 1.2s}
+@keyframes fl{0%{background:var(--sun)}100%{background:transparent}}
+
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rhead h2{font-size:clamp(28px,3.6vw,44px)}
+.count{font-size:15px;color:var(--mut)}
+.filt{margin:0 0 16px}.filt>span{font-size:14px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card.near,.card.tbc{border-style:dashed}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;background:var(--sun);color:#1d1716;display:grid;place-items:center;font-weight:800}
+.top h3{font-size:22px}
+.meta{margin:2px 0 0;color:var(--mut);font-size:14px}
+.pct{font-weight:800;font-size:26px;text-align:right}
+.pct small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.bio{margin:0 0 10px}
+.cov{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.cov li{font-size:14px;padding:3px 10px;border-radius:6px;background:var(--soft)}
+.cov li.no{background:transparent;border:1px dashed var(--line);color:var(--mut);text-decoration:line-through}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.tags span.want{border-color:var(--red);font-weight:700}
+.bg{margin:0 0 10px;border:1px solid var(--line);border-radius:10px}
+.bg summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;display:flex;align-items:center}
+.bg summary{list-style:none}.bg summary::-webkit-details-marker{display:none}
+.bg summary::after{content:"Show";margin-left:auto;padding-left:12px;color:var(--mut);font-weight:500;font-size:14px;text-decoration:underline}
+.bg[open] summary::after{content:"Hide"}
+.bg p{margin:0;padding:0 12px 12px;white-space:pre-line;font-size:15px}
+.note{font-size:14px;margin:6px 0 0;padding-left:12px;border-left:3px solid var(--sun)}
+.why{font-size:14px;margin:8px 0 0;padding:8px 10px;background:var(--soft);border-radius:8px}
+.why b{color:var(--red)}
+.act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sent{font-size:14px;color:var(--mut)}
+.intro{margin-top:12px;padding:14px;border-radius:10px;background:var(--soft)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0 8px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.err{color:var(--err);font-size:14px;margin:6px 0 0}
+.empty{padding:24px;border:2px dashed var(--line);border-radius:14px;color:var(--mut)}
+h4{font-size:18px;margin:22px 0 10px;font-weight:800}
+
+.how{background:var(--soft)}
+.how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(20px,3vw,40px)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800}
+.core{list-style:none;padding:0;margin:0}
+.core li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative}
+.core li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>{{siteName}}</h1>
+      <p>Coaching in public speaking, media, negotiation and mediation, for people working on AI governance and policy. Tick what you need and see which coaches can help.</p>
+      <div class="hnav"><a href="#find">Find a coach</a><a href="#how">How it works</a><a href="#for-coaches">For coaches</a></div>
+    </div>
+    <svg viewBox="0 0 170 190" aria-hidden="true">
+      <path d="M85 0 L20 190 H150 Z" fill="#ffcc29" opacity=".22"/>
+      <ellipse cx="85" cy="182" rx="70" ry="7" fill="#000" opacity=".18"/>
+      <path d="M40 92 H130 L122 182 H48 Z" fill="#fff"/>
+      <path d="M85 92 H130 L122 182 H85 Z" fill="#f2d6cf"/>
+      <rect x="32" y="84" width="106" height="12" rx="3" fill="#fff"/>
+      <rect x="85" y="84" width="53" height="12" rx="3" fill="#ecc9c0"/>
+      <rect x="62" y="122" width="46" height="28" rx="4" fill="#d93a24" opacity=".9"/>
+      <path d="M92 84 C92 60 98 48 108 40" stroke="#1d1716" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="100" y="22" width="18" height="26" rx="9" transform="rotate(28 109 35)" fill="#1d1716"/>
+      <rect x="104" y="25" width="5" height="18" rx="2.5" transform="rotate(28 109 35)" fill="#6b5c58"/>
+    </svg>
+  </div>
+</header>
+<div class="sample" id="sample-banner" hidden>Preview: the coaches below are fictional samples. The live site shows the coaches approved in Airtable.</div>
+
+<main>
+<section id="find" class="band"><div class="wrap two">
+  <div class="panel" id="needs"></div>
+  <div class="panel" id="qs"></div>
+  <div id="results" aria-live="polite"></div>
+</div></section>
+
+<section id="how" class="band how"><div class="wrap cols">
+  <div>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Tick what you need help with. Coaches who cover it appear straight away.</li>
+      <li>Answer the few questions those coaches ask about you, if any. Your answers stay in your browser.</li>
+      <li>Request an intro. {{operator.displayName}} reads your request and puts you in touch with the coach by email.</li>
+    </ol>
+    <p class="hint">Payment, if any, is arranged directly between you and the coach. Coaches can decline a request.</p>
+  </div>
+  <div>
+    <h2>Every coach commits to this</h2>
+    <ul class="core" id="core"></ul>
+  </div>
+  <div id="for-coaches">
+    <h2>For coaches</h2>
+    <p>If you coach public speaking, media work, negotiation or mediation and want to help people working on AI governance, fill in the coach form. You appear here once {{operator.displayName}} has talked with you and reviewed your answers.</p>
+    <p><a class="btn" id="coach-form" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Fill in the coach form</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>Coach list updated {{updated}} · Contact: <a href="mailto:{{operator.email}}">{{operator.email}}</a></span>
+  <nav><a href="privacy.html">Privacy notice</a><a href="legal.html">Mentions légales</a></nav>
+</div></footer>
+
+<!-- Netlify reads this hidden form when the site is deployed, so it knows which fields an intro request has. -->
+<form name="intro-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="bot-field"><input type="text" name="coach"><input type="text" name="coach_id">
+  <input type="text" name="name"><input type="email" name="email">
+  <textarea name="needs"></textarea><textarea name="profile"></textarea><textarea name="views"></textarea><textarea name="message"></textarea>
+  <input type="text" name="consent">
+</form>
+
+<script id="site-data" type="application/json">/*__DATA__*/null</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('site-data').textContent||'null')||{catalog:{groups:[],commitments:[],core:[],pricingLabels:{},orgLabels:{}},lists:{programs:[],readings:[],pledges:[],languages:['English']},coaches:[],sample:true,config:{}};
+const CAT=D.catalog,L=D.lists,CFG=D.config;
+const SV=CAT.groups.map(g=>[g.name,g.services]);
+const SVC={};CAT.groups.forEach(g=>g.services.forEach(s=>SVC[s.id]=s));
+const OPT=CAT.commitments;
+const ORGT=CAT.orgLabels;
+const QS=[
+ {k:'adult',t:'Are you 18 or over?',type:'sel',o:{true:'Yes',false:'No'},s:'Age'},
+ {k:'hours',t:'Roughly how many hours have you spent on AI safety?',type:'num',s:'Hours on AI safety'},
+ {k:'prog',t:'Which of these programs have you completed?',type:'list',o:L.programs,s:'Programs completed'},
+ {k:'read',t:'Which of these have you read?',type:'list',o:L.readings,s:'Readings'},
+ {k:'aff',t:'Do you work or volunteer for an AI org?',type:'sel',o:{none:'No',hired:'Yes, employed',vol:'Yes, volunteering'},s:'Affiliation'},
+ {k:'orgType',t:'What kind of org?',type:'sel',o:ORGT,s:'Type of org'},
+ {k:'lab',t:'Are you employed by a frontier AI company?',type:'sel',o:{false:'No',true:'Yes'},s:'Frontier AI company'},
+ {k:'role',t:'What is your role?',type:'sel',o:{na:'Not applicable',safety:'Safety',capabilities:'Capabilities',other:'Other'},s:'Role'},
+ {k:'pledges',t:'Have you taken any of these pledges?',type:'list',o:L.pledges,s:'Pledges'}];
+const QK=Object.fromEntries(QS.map(q=>[q.k,q]));
+const S={need:{},p:Object.assign(Object.fromEntries(QS.map(q=>[q.k,null])),{pledgeOther:''}),want:[],open:{},sent:{},err:{},busy:{},flash:'',form:{name:'',email:'',views:'',message:'',consent:false}};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=(...a)=>'x-'+a.join('-').replace(/[^a-z0-9-]/gi,'_');
+const $=i=>document.getElementById(i);
+const tog=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
+const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const list=a=>a.length<3?a.join(' or '):a.slice(0,-1).join(', ')+' or '+a[a.length-1];
+const known=(p,k)=>p[k]!==null&&p[k]!==undefined;
+const price=c=>{const p=c.price||{type:'ask',text:''};return (CAT.pricingLabels[p.type]||'Price on request')+(p.text?': '+p.text:'')};
+const first=n=>n.split(/\s+/)[0];
+
+/* ---------- matching ---------- */
+function units(need){
+  const u=[];
+  for(const [sid,v] of Object.entries(need)){
+    const s=SVC[sid],name=s.short||s.label;
+    if(s.subs&&v.subs&&v.subs.length)v.subs.forEach(x=>u.push({sid,sub:x,label:name+' · '+x}));
+    else if(s.langField)u.push({sid,lang:v.lang,label:s.label+' · '+v.lang});
+    else u.push({sid,label:s.label});
+  }
+  return u;
+}
+function covers(c,u){
+  const v=c.svc[u.sid];if(!v)return false;
+  if(u.sub)return (v.subs||[]).includes(u.sub);
+  if(u.lang)return (v.langs||[]).includes(u.lang);
+  return true;
+}
+function reqCheck(r,p){
+  const f=[],u=new Set(),alts=[];
+  const need=k=>{if(!u.has(k)){u.add(k);alts.push([k])}};
+  if(r.adult){if(!known(p,'adult'))need('adult');else if(!p.adult)f.push('Works only with clients aged 18 or over')}
+  const k=[];
+  const cnt=(key,lst,n,what)=>{if(!known(p,key))return {st:'unk',key};const m=lst.filter(x=>p[key].includes(x)).length;return {st:m>=n?'ok':'no',key,t:(n>1?`at least ${n} of these ${what}: `:`one of these ${what}: `)+lst.join(', ')+` (you have ${m})`}};
+  if(r.prog.on&&r.prog.list.length)k.push(cnt('prog',r.prog.list,r.prog.n,'programs'));
+  if(r.read.on&&r.read.list.length)k.push(cnt('read',r.read.list,r.read.n,'readings'));
+  if(r.hours.on)k.push(known(p,'hours')?{st:+p.hours>=+r.hours.min?'ok':'no',key:'hours',t:`at least ${r.hours.min} hours spent on AI safety (you have ${+p.hours||0})`}:{st:'unk',key:'hours'});
+  if(k.length){
+    const ok=k.filter(x=>x.st==='ok'),no=k.filter(x=>x.st==='no'),un=k.filter(x=>x.st==='unk');
+    if(r.km==='any'){if(!ok.length){if(un.length){un.forEach(x=>u.add(x.key));alts.push(un.map(x=>x.key))}else f.push('Knowledge base: needs '+no.map(x=>x.t).join(', or '))}}
+    else{if(no.length)f.push('Knowledge base: needs '+no.map(x=>x.t).join(', and '));else un.forEach(x=>need(x.key))}
+  }
+  if(r.org.on){
+    const msg=`Works only with people ${r.org.vol?'employed by or volunteering for':'employed by'} an ${list(r.org.types.map(t=>ORGT[t]))} organisation`;
+    if(!known(p,'aff'))need('aff');
+    else if(p.aff==='none'||(p.aff==='vol'&&!r.org.vol))f.push(msg);
+    else if(!known(p,'orgType'))need('orgType');
+    else if(!r.org.types.includes(p.orgType))f.push(msg);
+  }
+  if(r.excl==='lab'){if(!known(p,'lab'))need('lab');else if(p.lab)f.push('Does not coach people employed by a frontier AI company')}
+  if(r.excl==='cap'){if(!known(p,'role'))need('role');else if(p.role==='capabilities')f.push('Does not coach people working on capabilities')}
+  if(r.excl==='nonsafety'){if(!known(p,'lab'))need('lab');else if(p.lab){if(!known(p,'role'))need('role');else if(p.role!=='safety')f.push('At an AI company, coaches only people in a safety role')}}
+  if(r.pledge.on&&r.pledge.list.length){if(!known(p,'pledges'))need('pledges');else if(!r.pledge.list.some(x=>p.pledges.includes(x)))f.push('Asks that clients have taken one of these pledges: '+list(r.pledge.list))}
+  return {f,u,alts};
+}
+function fieldsOf(r){
+  const s=new Set();
+  if(r.adult)s.add('adult');if(r.prog.on)s.add('prog');if(r.read.on)s.add('read');if(r.hours.on)s.add('hours');
+  if(r.org.on){s.add('aff');s.add('orgType')}
+  if(r.excl==='lab')s.add('lab');if(r.excl==='cap')s.add('role');if(r.excl==='nonsafety'){s.add('lab');s.add('role')}
+  if(r.pledge.on)s.add('pledges');return s;
+}
+function evaluate(c){
+  const u=units(S.need);
+  const cov=u.map(x=>({...x,ok:covers(c,x)}));
+  const chk=reqCheck(c.req,S.p);
+  S.want.filter(w=>!c.com.includes(w)).forEach(w=>chk.f.push('Has not signed a commitment you asked for: '+OPT.find(o=>o.id===w).short));
+  return {cov,n:cov.filter(x=>x.ok).length,tot:u.length,fails:chk.f,unk:[...chk.u],alts:chk.alts};
+}
+
+/* ---------- needs and questions ---------- */
+function chip(i,checked,label,a,type='checkbox',name=''){return `<label class="chip"><input type="${type}" ${name?`name="${name}"`:''} id="${i}" ${a} ${checked?'checked':''}><span>${esc(label)}</span></label>`}
+function renderNeeds(){
+  $('needs').innerHTML=`<h2>What do you need help with?</h2><p class="lead">Tick one or more. Coaches appear as you go.</p>`+
+  SV.map(([g,l])=>{
+    const dets=l.filter(s=>S.need[s.id]&&(s.subs||s.langField)).map(s=>{
+      const v=S.need[s.id];
+      if(s.langField)return `<div class="det"><b>${esc(s.label)}: which language?</b><div class="subs">${L.languages.map(x=>chip(id('nl',s.id,x),v.lang===x,x,`data-a="nlang" data-s="${s.id}" data-v="${esc(x)}"`,'radio',id('nl',s.id))).join('')}</div></div>`;
+      return `<div class="det"><b>${esc(s.label)}: which ones? <small style="font-weight:400">(optional)</small></b><div class="subs">${s.subs.map(x=>chip(id('ns',s.id,x),(v.subs||[]).includes(x),x,`data-a="nsub" data-s="${s.id}" data-v="${esc(x)}"`)).join('')}</div></div>`;
+    }).join('');
+    return `<fieldset><legend>${esc(g)}</legend><div class="subs">${l.map(s=>chip(id('n',s.id),!!S.need[s.id],s.label,`data-a="need" data-s="${s.id}"`)).join('')}</div>${dets}</fieldset>`;
+  }).join('');
+}
+function qField(q){
+  const v=S.p[q.k];
+  if(q.type==='num')return `<input type="number" min="0" inputmode="numeric" id="x-q-${q.k}" data-a="qn" data-f="${q.k}" value="${v===null?'':esc(v)}" placeholder="Hours">`;
+  if(q.type==='sel')return `<select id="x-q-${q.k}" data-a="qs" data-f="${q.k}">${v===null?'<option value="" selected>Choose…</option>':''}${Object.entries(q.o).map(([k,t])=>`<option value="${esc(k)}" ${String(v)===k?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  const other=q.k==='pledges'&&v&&v.includes('Other')?`<label class="f" style="margin:8px 0 0"><span>Which pledge?</span><input type="text" id="x-q-pledgeOther" data-a="qt" data-f="pledgeOther" value="${esc(S.p.pledgeOther)}" placeholder="Name of the pledge"></label>`:'';
+  return `<div class="subs">${q.o.map(x=>chip(id('ql',q.k,x),v&&v.includes(x),x,`data-a="ql" data-f="${q.k}" data-v="${esc(x)}"`)).join('')}${chip(id('ql',q.k,'none'),v&&!v.length,'None of these',`data-a="qnone" data-f="${q.k}"`)}</div>${other}`;
+}
+function renderQs(ev){
+  const need=new Map(),rel=new Set();
+  ev.forEach(x=>{if(!x.e.n)return;fieldsOf(x.c.req).forEach(k=>rel.add(k));if(!x.e.fails.length)x.e.unk.forEach(k=>need.set(k,(need.get(k)||0)+1))});
+  const show=QS.filter(q=>need.has(q.k)||(known(S.p,q.k)&&rel.has(q.k)));
+  const open=QS.filter(q=>need.has(q.k)).length;
+  if(!units(S.need).length){$('qs').innerHTML=`<h2>About you</h2><p class="lead">Once you tick a need, any question your coaches ask about you appears here.</p>`;return}
+  $('qs').innerHTML=`<h2>About you</h2><p class="lead">${show.length?`Only what your coaches ask about. ${open?`${open} question${open>1?'s':''} left to confirm ${open>1?'them':'it'}.`:'Nothing left to answer.'}`:'Your coaches don’t ask anything about you. Nothing to fill in.'}</p>`+
+   show.map(q=>`<div class="q${S.flash===q.k?' flash':''}" id="q-${q.k}"><span>${esc(q.t)}${need.has(q.k)?` <small>· asked by ${need.get(q.k)} coach${need.get(q.k)>1?'es':''}</small>`:''}</span>${qField(q)}</div>`).join('');
+  S.flash='';
+}
+
+/* ---------- intro request ---------- */
+function introForm(c,ix){
+  const F=S.form,fn=first(c.name),op=CFG.operatorFirstName||'The site’s operator';
+  return `<form class="intro" data-ix="${ix}" novalidate>
+   <div class="f"><label for="x-name-${ix}"><b>Your name</b></label><input type="text" id="x-name-${ix}" data-a="fm" data-f="name" autocomplete="name" value="${esc(F.name)}" required></div>
+   <div class="f"><label for="x-email-${ix}"><b>Your email</b></label><input type="email" id="x-email-${ix}" data-a="fm" data-f="email" autocomplete="email" value="${esc(F.email)}" required></div>
+   ${c.req.views?`<div class="f"><label for="x-views-${ix}"><b>Your views on AI safety</b> <small style="font-weight:400">${esc(fn)} reads these before accepting. A few lines are enough.</small></label><textarea id="x-views-${ix}" data-a="fm" data-f="views" required>${esc(F.views)}</textarea></div>`:''}
+   <div class="f"><label for="x-msg-${ix}"><b>Anything else ${esc(fn)} should know</b> <small style="font-weight:400">(optional)</small></label><textarea id="x-msg-${ix}" data-a="fm" data-f="message" placeholder="What is coming up, by when, what you have tried">${esc(F.message)}</textarea></div>
+   <label class="check"><input type="checkbox" id="x-consent-${ix}" data-a="fc" ${F.consent?'checked':''} required><span>I agree that this request, my answers on this page${c.req.views?' and my views on AI safety':''} are sent to ${esc(op)}, who shares them with ${esc(c.name)} to introduce us. <a href="privacy.html">Privacy notice</a></span></label>
+   ${S.err[ix]?`<p class="err" role="alert">${esc(S.err[ix])}</p>`:''}
+   <div class="act"><button class="btn" type="submit" id="send-${ix}" ${S.busy[ix]?'disabled':''}>${S.busy[ix]?'Sending…':'Send request'}</button><button class="btn ghost" type="button" data-a="cancel" data-v="${ix}">Cancel</button></div>
+  </form>`;
+}
+function summary(){
+  const needs=units(S.need).map(u=>u.label).join('\n');
+  const lines=QS.filter(q=>known(S.p,q.k)).map(q=>{
+    const v=S.p[q.k];
+    let t=Array.isArray(v)?(v.length?v.join(', '):'None'):q.type==='sel'?(q.o[String(v)]??v):v;
+    if(q.k==='pledges'&&v.includes('Other')&&S.p.pledgeOther.trim())t+=' ('+S.p.pledgeOther.trim()+')';
+    return q.s+': '+t;
+  });
+  if(S.want.length)lines.push('Requires coaches who commit to: '+S.want.map(w=>OPT.find(o=>o.id===w).short).join(', '));
+  return {needs,profile:lines.join('\n')};
+}
+async function send(ix,formEl){
+  const c=D.coaches[ix],F=S.form;
+  let msg='';
+  if(!F.name.trim())msg='Please give your name.';
+  else if(!/^\S+@\S+\.\S+$/.test(F.email.trim()))msg='Please give a valid email address.';
+  else if(c.req.views&&!F.views.trim())msg=`Please write a few lines on your views on AI safety: ${first(c.name)} reads them before accepting.`;
+  else if(!F.consent)msg='Please tick the box to agree to your request being shared.';
+  S.err[ix]=msg;
+  if(msg){renderResults();return}
+  S.busy[ix]=1;renderResults();
+  const sm=summary();
+  const body=new URLSearchParams({'form-name':'intro-request','bot-field':'',coach:c.name,coach_id:c.id,name:F.name.trim(),email:F.email.trim(),needs:sm.needs,profile:sm.profile,views:c.req.views?F.views.trim():'',message:F.message.trim(),consent:'yes'});
+  try{
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+    if(!res.ok)throw new Error(res.status);
+    S.sent[ix]=1;delete S.open[ix];S.form.consent=false;
+  }catch(e){
+    S.err[ix]=`The request could not be sent. Please try again, or write to ${CFG.contactEmail||'the contact address below'}.`;
+  }
+  delete S.busy[ix];renderResults();
+}
+
+/* ---------- results ---------- */
+function card(c,ix,e,kind){
+  const pct=e.tot?Math.round(e.n/e.tot*100):0;
+  let foot='';
+  if(kind==='near')foot=`<p class="why"><b>Not eligible yet.</b> ${esc(e.fails[0])}</p>`;
+  else if(kind==='tbc')foot=`<div class="act"><button class="btn ghost" type="button" data-a="goq" data-v="${e.alts[0][0]}">Answer ${e.alts.length} question${e.alts.length>1?'s':''} to confirm</button><span class="sent">${esc(e.alts.map(g=>g.map(k=>QK[k].s).join(' or ')).join(', '))}</span></div>`;
+  else if(S.sent[ix])foot=`<p class="why"><b>Request sent.</b> ${esc(CFG.operatorFirstName||'We')} will email you to introduce you to ${esc(first(c.name))}.</p>`;
+  else if(S.open[ix])foot=introForm(c,ix);
+  else foot=`<div class="act"><button class="btn" type="button" id="req-${ix}" data-a="open" data-v="${ix}">Request an intro</button></div>`;
+  return `<article class="card ${kind}">
+   <div class="top"><span class="av" aria-hidden="true">${esc(ini(c.name))}</span><div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.langs.join(', '))} · ${esc(price(c))}</p></div><div class="pct">${pct}%<small>${e.n} of ${e.tot} needs</small></div></div>
+   <div class="bar"><i style="width:${pct}%"></i></div>
+   ${c.bio?`<p class="bio">${esc(c.bio)}</p>`:''}
+   ${c.background?`<details class="bg"><summary>Background in AI safety</summary><p>${esc(c.background)}</p></details>`:''}
+   ${c.website?`<p class="meta" style="margin:-4px 0 10px"><a href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">Website</a></p>`:''}
+   <ul class="cov">${e.cov.map(x=>`<li class="${x.ok?'':'no'}">${esc(x.label)}</li>`).join('')}</ul>
+   <div class="tags">${c.com.map(k=>{const o=OPT.find(z=>z.id===k);return o?`<span class="${S.want.includes(k)?'want':''}">${esc(o.short)}</span>`:''}).join('')}</div>
+   ${c.req.views?'<p class="note">Reads your views on AI safety before accepting</p>':''}
+   ${foot}
+  </article>`;
+}
+function renderResults(){
+  const keep=document.activeElement&&document.activeElement.id,pos=document.activeElement&&document.activeElement.selectionStart;
+  const ev=D.coaches.map((c,i)=>({c,i,e:evaluate(c)}));
+  renderQs(ev);
+  const tot=units(S.need).length;
+  const filt=`<div class="filt"><span>Every coach signs the core commitments (see How it works). Only show coaches who also commit to:</span><div class="subs">${OPT.map(o=>chip(id('w',o.id),S.want.includes(o.id),o.short,`data-a="want" data-v="${o.id}"`)).join('')}</div></div>`;
+  if(!D.coaches.length)$('results').innerHTML=`<div class="rhead"><h2>Your matches</h2></div><div class="empty">No coaches are listed yet. Please come back soon.</div>`;
+  else if(!tot)$('results').innerHTML=`<div class="rhead"><h2>Your matches</h2><span class="count">${D.coaches.length} coach${D.coaches.length>1?'es':''} listed</span></div><div class="empty">Tick at least one thing you need help with, and coaches will appear here.</div>`;
+  else{
+    const cand=ev.filter(x=>x.e.n>0).sort((a,b)=>b.e.n-a.e.n);
+    const ok=cand.filter(x=>!x.e.fails.length&&!x.e.unk.length),tbc=cand.filter(x=>!x.e.fails.length&&x.e.unk.length),near=cand.filter(x=>x.e.fails.length===1);
+    const hidden=D.coaches.length-ok.length-tbc.length-near.length;
+    $('results').innerHTML=`<div class="rhead"><h2>${ok.length?`${ok.length} coach${ok.length>1?'es':''} for you`:tbc.length?'Possible coaches':'No match yet'}</h2><span class="count">${tbc.length?`${tbc.length} to confirm · `:''}${hidden} of ${D.coaches.length} hidden</span></div>`+filt+
+     ok.map(x=>card(x.c,x.i,x.e,'')).join('')+tbc.map(x=>card(x.c,x.i,x.e,'tbc')).join('')+
+     (!ok.length&&!tbc.length?`<div class="empty">No coach covers your needs and accepts your profile yet. ${near.length?'The near misses below say what is missing.':'Try ticking other needs, or check again later.'}</div>`:'')+
+     (near.length?`<h4>Almost: one condition not met</h4>`+near.map(x=>card(x.c,x.i,x.e,'near')).join(''):'');
+  }
+  if(keep){const n=$(keep);if(n&&n!==document.activeElement){n.focus({preventScroll:true});try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(_){}}}
+}
+function renderAll(){renderNeeds();renderResults()}
+
+/* ---------- events ---------- */
+function onChange(e){
+  const t=e.target,a=t.dataset.a;if(!a)return;
+  const s=t.dataset.s,v=t.dataset.v,f=t.dataset.f;
+  switch(a){
+   case 'need': if(t.checked)S.need[s]=SVC[s].langField?{lang:L.languages.includes('English')?'English':L.languages[0]}:{}; else delete S.need[s]; return renderAll();
+   case 'nsub': S.need[s].subs=S.need[s].subs||[];tog(S.need[s].subs,v);return renderResults();
+   case 'nlang': S.need[s].lang=v;return renderResults();
+   case 'qs': S.p[f]=t.value===''?null:t.value==='true'?true:t.value==='false'?false:t.value;return renderResults();
+   case 'qn': S.p[f]=t.value===''?null:Math.max(0,+t.value);return renderResults();
+   case 'ql': S.p[f]=S.p[f]||[];tog(S.p[f],v);return renderResults();
+   case 'qnone': S.p[f]=t.checked?[]:null;if(f==='pledges')S.p.pledgeOther='';return renderResults();
+   case 'qt': S.p[f]=t.value;return;
+   case 'fm': S.form[f]=t.value;return;
+   case 'fc': S.form.consent=t.checked;return;
+   case 'want': tog(S.want,v);return renderResults();
+  }
+}
+const TYPED=['qn','qt','fm'];
+document.addEventListener('change',e=>{if(!TYPED.includes(e.target.dataset.a))onChange(e)});
+document.addEventListener('input',e=>{if(TYPED.includes(e.target.dataset.a))onChange(e)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  if(a==='open'){S.open={};S.open[v]=1;delete S.err[v];renderResults();const n=$('x-name-'+v);if(n)n.focus()}
+  if(a==='cancel'){delete S.open[v];delete S.err[v];renderResults()}
+  if(a==='goq'){S.flash=v;renderResults();const q=$('q-'+v);if(q){q.scrollIntoView({block:'center',behavior:'smooth'});const inp=q.querySelector('input,select');if(inp)inp.focus({preventScroll:true})}}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('form.intro');if(!f)return;e.preventDefault();send(+f.dataset.ix,f)});
+
+$('core').innerHTML=CAT.core.map(c=>`<li>${esc(c)}</li>`).join('');
+const cf=$('coach-form');
+if(CFG.coachFormUrl&&/^https?:\/\//.test(CFG.coachFormUrl)){cf.href=CFG.coachFormUrl;cf.target='_blank';cf.rel='noopener noreferrer'}else cf.closest('p').hidden=true;
+$('sample-banner').hidden=!D.sample;
+renderAll();
+}
+</script>
+</body>
+</html>

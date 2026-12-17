@@ -1,0 +1,396 @@
+[
+ {
+  "id": "sample1",
+  "name": "Inès Morel",
+  "bio": "Prepares people for rooms where decisions are made: ministry meetings, hearings, the lunch afterwards.",
+  "langs": [
+   "French",
+   "English"
+  ],
+  "website": "",
+  "price": {
+   "type": "paid",
+   "text": "€80 per hour"
+  },
+  "svc": {
+   "pm": {},
+   "mp": {},
+   "om": {},
+   "ol": {},
+   "strategy": {},
+   "mtc": {
+    "subs": [
+     "Interview",
+     "1:1"
+    ]
+   },
+   "accent": {
+    "langs": [
+     "French",
+     "English"
+    ]
+   }
+  },
+  "req": {
+   "adult": true,
+   "km": "any",
+   "prog": {
+    "on": true,
+    "n": 1,
+    "list": [
+     "BlueDot AI Safety Fundamentals",
+     "BlueDot AI Governance"
+    ]
+   },
+   "read": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "hours": {
+    "on": true,
+    "min": 20
+   },
+   "org": {
+    "on": false,
+    "types": [],
+    "vol": true
+   },
+   "excl": "lab",
+   "pledge": {
+    "on": false,
+    "list": []
+   },
+   "views": true
+  },
+  "com": [
+   "acc",
+   "conf",
+   "evid"
+  ],
+  "background": "Completed BlueDot AI Governance in 2024.\nHas coached staff of two AI policy organisations before their parliamentary hearings."
+ },
+ {
+  "id": "sample2",
+  "name": "Tom Achebe",
+  "bio": "Voice and stage work: breath, projection, presence, and building a talk that holds a room.",
+  "langs": [
+   "English"
+  ],
+  "website": "",
+  "price": {
+   "type": "paid",
+   "text": "First session free, then €50 per hour"
+  },
+  "svc": {
+   "voice": {},
+   "acting": {},
+   "key": {},
+   "pres": {},
+   "mtp": {}
+  },
+  "req": {
+   "adult": true,
+   "km": "any",
+   "prog": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "read": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "hours": {
+    "on": false,
+    "min": 0
+   },
+   "org": {
+    "on": false,
+    "types": [],
+    "vol": true
+   },
+   "excl": "none",
+   "pledge": {
+    "on": false,
+    "list": []
+   },
+   "views": false
+  },
+  "com": [
+   "conf",
+   "emp"
+  ],
+  "background": "New to AI safety: read Human Compatible and attended one EAGx.\nCoaches speakers from climate and public health advocacy."
+ },
+ {
+  "id": "sample3",
+  "name": "Hanna Lindqvist",
+  "bio": "Mediates disagreements inside and between organisations, and trains people to handle their own.",
+  "langs": [
+   "English",
+   "German"
+  ],
+  "website": "",
+  "price": {
+   "type": "sliding",
+   "text": "Suggested €40 per session"
+  },
+  "svc": {
+   "mediator": {
+    "subs": [
+     "Within my own org",
+     "Allies or splinter groups",
+     "External groups"
+    ]
+   },
+   "medself": {
+    "subs": [
+     "Within my own org",
+     "Allies or splinter groups",
+     "External groups"
+    ]
+   },
+   "negot": {},
+   "strategy": {}
+  },
+  "req": {
+   "adult": true,
+   "km": "any",
+   "prog": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "read": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "hours": {
+    "on": false,
+    "min": 0
+   },
+   "org": {
+    "on": true,
+    "types": [
+     "safety",
+     "policy",
+     "advocacy"
+    ],
+    "vol": true
+   },
+   "excl": "none",
+   "pledge": {
+    "on": false,
+    "list": []
+   },
+   "views": false
+  },
+  "com": [
+   "acc",
+   "emp",
+   "conf",
+   "evid"
+  ],
+  "background": "Facilitated strategy retreats for three AI safety organisations since 2023."
+ },
+ {
+  "id": "sample4",
+  "name": "Rafael Ortiz",
+  "bio": "Field organiser: door-to-door, phone banks, and the harder conversation at the family dinner.",
+  "langs": [
+   "Spanish",
+   "English"
+  ],
+  "website": "",
+  "price": {
+   "type": "free",
+   "text": ""
+  },
+  "svc": {
+   "canvass": {
+    "subs": [
+     "Street",
+     "Phone",
+     "Relatives"
+    ]
+   },
+   "negot": {},
+   "strategy": {},
+   "accent": {
+    "langs": [
+     "Spanish"
+    ]
+   }
+  },
+  "req": {
+   "adult": true,
+   "km": "any",
+   "prog": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "read": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "hours": {
+    "on": false,
+    "min": 0
+   },
+   "org": {
+    "on": false,
+    "types": [],
+    "vol": true
+   },
+   "excl": "none",
+   "pledge": {
+    "on": true,
+    "list": [
+     "GWWC",
+     "Better Career",
+     "Other"
+    ]
+   },
+   "views": false
+  },
+  "com": [
+   "acc",
+   "emp"
+  ],
+  "background": "Volunteer canvasser for an AI advocacy group since 2025."
+ },
+ {
+  "id": "sample5",
+  "name": "Priya Natarajan",
+  "bio": "Media training for technical people: on camera, on podcasts, in print, and as rapporteur.",
+  "langs": [
+   "English"
+  ],
+  "website": "",
+  "price": {
+   "type": "paid",
+   "text": "€120 per hour, reduced rate for volunteers"
+  },
+  "svc": {
+   "mtw": {},
+   "mtp": {},
+   "mtc": {
+    "subs": [
+     "Debate",
+     "Interview",
+     "Group"
+    ]
+   },
+   "key": {},
+   "rap": {},
+   "pm": {}
+  },
+  "req": {
+   "adult": true,
+   "km": "all",
+   "prog": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "read": {
+    "on": true,
+    "n": 2,
+    "list": [
+     "Human Compatible",
+     "The Alignment Problem",
+     "Superintelligence",
+     "The Precipice"
+    ]
+   },
+   "hours": {
+    "on": true,
+    "min": 100
+   },
+   "org": {
+    "on": false,
+    "types": [],
+    "vol": true
+   },
+   "excl": "nonsafety",
+   "pledge": {
+    "on": false,
+    "list": []
+   },
+   "views": true
+  },
+  "com": [
+   "acc",
+   "conf",
+   "evid"
+  ],
+  "background": "Former ML engineer; completed ARENA.\nHas prepared researchers for press interviews about model evaluations."
+ },
+ {
+  "id": "sample6",
+  "name": "Jonas Weber",
+  "bio": "Presentation coaching for official settings, with work on posture and clear enunciation.",
+  "langs": [
+   "German",
+   "English"
+  ],
+  "website": "",
+  "price": {
+   "type": "ask",
+   "text": ""
+  },
+  "svc": {
+   "pres": {},
+   "key": {},
+   "acting": {},
+   "voice": {},
+   "om": {},
+   "accent": {
+    "langs": [
+     "German",
+     "English"
+    ]
+   }
+  },
+  "req": {
+   "adult": true,
+   "km": "any",
+   "prog": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "read": {
+    "on": false,
+    "n": 1,
+    "list": []
+   },
+   "hours": {
+    "on": false,
+    "min": 0
+   },
+   "org": {
+    "on": false,
+    "types": [],
+    "vol": true
+   },
+   "excl": "cap",
+   "pledge": {
+    "on": false,
+    "list": []
+   },
+   "views": false
+  },
+  "com": [
+   "conf",
+   "emp",
+   "evid"
+  ],
+  "background": ""
+ }
+]

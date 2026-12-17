@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy notice · {{siteName}}</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160d0b);--ink:light-dark(#1d1716,#f6eeea);--red:light-dark(#d93a24,#b8301d);--mut:light-dark(#6b5c58,#bba9a4);--line:light-dark(#ecd8d2,#3c2722)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--red);color:#fff;padding:24px max(5vw,16px)}
+header a{color:#fff;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 8px}
+h2{font-size:22px;margin:32px 0 8px}
+.mut{color:var(--mut);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-top:1px solid var(--line)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><a href="./">← {{siteName}}</a></header>
+<main>
+<h1>Privacy notice</h1>
+<p class="mut">Last updated {{updated}}</p>
+
+<p>This site matches people working on AI governance and policy with coaches. It is run by {{operator.fullName}}, {{operator.legalForm}}, who is responsible for the personal data described here (the “controller” under the GDPR). Contact: <a href="mailto:{{operator.email}}">{{operator.email}}</a>.</p>
+
+<h2>If you look for a coach</h2>
+<p>The needs you tick and the questions you answer on the matching page are processed in your browser only. They are not sent anywhere, and nothing is stored, unless you send an intro request. The site uses no cookies, no analytics and no third-party fonts or scripts.</p>
+<p>When you send an intro request, we receive your name, your email address, the coach you chose, the needs you ticked, the answers you gave on the page, your message and, if that coach asks for them, your views on AI safety. We use them only to introduce you to that coach, and share them only with that coach.</p>
+<p>Legal basis: your consent, given by ticking the box before sending (Article 6(1)(a) GDPR). Your views on AI safety may reveal political opinions, a special category of data; we process them only with your explicit consent (Article 9(2)(a) GDPR). You can withdraw your consent at any time by writing to the address above; this does not affect what was done before.</p>
+<p>Requests are kept for {{retention.requestsMonths}} months after they are sent, then deleted.</p>
+
+<h2>If you are a coach</h2>
+<p>We receive what you enter in the coach form. Everything except your email address is published on this site once your profile is approved. Your email address is used only to contact you and to pass on intro requests.</p>
+<p>Legal basis: your consent, given by submitting the form (Article 6(1)(a) GDPR). Your profile is kept while you are listed. Ask us to remove it at any time and we delete it within one month.</p>
+
+<h2>Who else handles the data</h2>
+<table>
+<tr><th>Service</th><th>What it does</th><th>Where</th></tr>
+<tr><td><a href="https://www.netlify.com/privacy/">Netlify</a></td><td>Hosts the site, receives intro requests, and keeps standard server logs such as IP addresses</td><td>United States</td></tr>
+<tr><td><a href="https://airtable.com/privacy">Airtable</a></td><td>Stores coach profiles</td><td>United States</td></tr>
+</table>
+<p>These providers process the data on our behalf. Transfers outside the European Union rely on the safeguards described in their privacy policies and data processing agreements.</p>
+
+<h2>Your rights</h2>
+<p>You can ask to access, correct or delete your data, to restrict or object to its use, and to receive it in a portable format. Write to <a href="mailto:{{operator.email}}">{{operator.email}}</a>. If you think your rights are not respected, you can complain to the CNIL (<a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>) or to the data protection authority of your country.</p>
+</main>
+</body>
+</html>

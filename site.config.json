@@ -1,0 +1,20 @@
+{
+  "siteName": "Advocacy coaching match",
+  "coachFormUrl": "TO FILL: the share link of your Airtable form",
+  "operator": {
+    "displayName": "Camille",
+    "fullName": "TO FILL: your full legal name",
+    "legalForm": "Entrepreneur individuel (EI)",
+    "siret": "TO FILL: your SIRET number",
+    "address": "TO FILL: your postal address or domiciliation address",
+    "email": "TO FILL: the project email address"
+  },
+  "host": {
+    "name": "Netlify, Inc.",
+    "address": "101 2nd Street, Suite 575, San Francisco, CA 94105, United States",
+    "website": "https://www.netlify.com"
+  },
+  "retention": {
+    "requestsMonths": "12"
+  }
+}
