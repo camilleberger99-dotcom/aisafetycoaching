@@ -10,7 +10,7 @@ const src = p => path.join(root, 'src', p);
 const dist = p => path.join(root, 'dist', p);
 const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
 
-const TABLE = 'Coaches';
+let TABLE = 'Coaches'; // if the base has no table by this name, the one table with a "Live" view is used
 const VIEW = 'Live';
 const onNetlify = process.env.NETLIFY === 'true';
 const production = onNetlify && process.env.CONTEXT === 'production';
@@ -45,8 +45,22 @@ async function airtable(url) {
   return res.json();
 }
 async function loadAirtable() {
-  const base = process.env.AIRTABLE_BASE_ID;
-  if (!base && !process.env.AIRTABLE_MOCK_DIR) throw new Error('AIRTABLE_BASE_ID is not set.');
+  const rawBase = (process.env.AIRTABLE_BASE_ID || '').trim();
+  if (!rawBase && !process.env.AIRTABLE_MOCK_DIR) throw new Error('AIRTABLE_BASE_ID is not set.');
+  // Accept a pasted Airtable address or "app…/tbl…/viw…" path: keep only the base ID.
+  const baseMatch = rawBase.match(/app[A-Za-z0-9]{14}/);
+  if (rawBase && !baseMatch) throw new Error('AIRTABLE_BASE_ID does not contain an Airtable base ID (it starts with "app", for example appAbC123xyz4567).');
+  const base = baseMatch ? baseMatch[0] : rawBase;
+  if (rawBase && base !== rawBase) warn('AIRTABLE_BASE_ID contains more than the base ID; using only the part that starts with "app". You can shorten it in Netlify to just that part.');
+  let schema = null;
+  try { schema = await airtable(`https://api.airtable.com/v0/meta/bases/${base}/tables`); }
+  catch (e) { warn('Could not read the base structure (is the schema.bases:read scope on the token?). Option lists fall back to defaults. ' + e.message); }
+  if (schema?.tables && !schema.tables.some(t => t.name === TABLE)) {
+    const withLive = schema.tables.filter(t => t.views?.some(v => v.name === VIEW));
+    if (withLive.length !== 1) throw new Error(`No table named "${TABLE}" in the Airtable base, and no single table with a "${VIEW}" view to use instead. Tables found: ${schema.tables.map(t => `"${t.name}"`).join(', ')}. Rename the coaches table to "${TABLE}" in Airtable.`);
+    warn(`No table named "${TABLE}" in the Airtable base; using "${withLive[0].name}", the table with a "${VIEW}" view. Rename it to "${TABLE}" in Airtable to silence this warning.`);
+    TABLE = withLive[0].name;
+  }
   const records = [];
   let offset = '';
   do {
@@ -56,9 +70,6 @@ async function loadAirtable() {
     records.push(...page.records);
     offset = page.offset || '';
   } while (offset && !process.env.AIRTABLE_MOCK_DIR);
-  let schema = null;
-  try { schema = await airtable(`https://api.airtable.com/v0/meta/bases/${base}/tables`); }
-  catch (e) { warn('Could not read the base structure (is the schema.bases:read scope on the token?). Option lists fall back to defaults. ' + e.message); }
   return { records, schema };
 }
 
