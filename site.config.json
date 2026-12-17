@@ -1,13 +1,13 @@
 {
   "siteName": "Advocacy coaching match",
-  "coachFormUrl": "TO FILL: the share link of your Airtable form",
+  "coachFormUrl": "https://airtable.com/app3KzTJR9GW1fzg0/pagCcx159AjiCLcVR/form",
   "operator": {
     "displayName": "Camille",
-    "fullName": "TO FILL: your full legal name",
+    "fullName": "Camille Berger",
     "legalForm": "Entrepreneur individuel (EI)",
-    "siret": "TO FILL: your SIRET number",
-    "address": "TO FILL: your postal address or domiciliation address",
-    "email": "TO FILL: the project email address"
+    "siret": "919 167 346 00031",
+    "address": "5 Place de l'Adjudant Vincenot",
+    "email": "camille.berger@psl.eu"
   },
   "host": {
     "name": "Netlify, Inc.",
